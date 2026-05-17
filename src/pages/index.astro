@@ -7,7 +7,6 @@ import ChartsWrapper from "../components/ChartsWrapper.astro";
 import WhyRefurbished from "../components/WhyRefurbished.astro";
 import CTASection from "../components/CTASection.astro";
 import Methodology from "../components/Methodology.astro";
-import { StickySessionCounter } from "../components/StickySessionCounter";
 ---
 
 <Layout
@@ -21,7 +20,4 @@ import { StickySessionCounter } from "../components/StickySessionCounter";
   <WhyRefurbished />
   <CTASection />
   <Methodology />
-
-  <!-- Sticky Session Counter (client-side only) -->
-  <StickySessionCounter client:only="react" />
 </Layout>

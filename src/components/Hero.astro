@@ -3,59 +3,71 @@ import { LiveCounter } from "./LiveCounter";
 import { STATS } from "../data/stats";
 ---
 
-<section class="min-h-screen bg-dark flex flex-col items-center justify-center px-4 py-20 md:py-0">
-  <div class="max-w-4xl mx-auto text-center">
-    <!-- Headline -->
-    <h1
-      class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight animate-fade-in"
-    >
-      Every second, <span class="text-primary">44 new phones</span> are made.
-      <span class="text-primary">168 fall out of use.</span>
-    </h1>
+<section class="hero-bg relative min-h-screen flex items-center py-24 px-6">
+  <div class="hero-grid absolute inset-0"></div>
+  <div class="max-w-7xl mx-auto w-full relative z-10">
+    <!-- Main Content -->
+    <div class="mb-20">
+      <!-- Emotional Headline -->
+      <h1
+        class="text-5xl md:text-7xl lg:text-8xl font-black text-offwhite mb-6 leading-none tracking-tighter animate-fade-in"
+      >
+        Every second, <span class="text-lime">168 phones</span><br />fall out of use.
+      </h1>
 
-    <!-- Subheadline -->
-    <p class="text-xl md:text-2xl text-light-gray mb-12 leading-relaxed max-w-2xl mx-auto animate-fade-in">
-      Global phone production keeps accelerating. But billions of devices are
-      discarded, forgotten, or left unrecycled every year. Buying refurbished
-      helps extend the life of phones that already exist.
-    </p>
+      <!-- Subheadline emphasizing opportunity -->
+      <p class="text-lg md:text-xl text-offwhite/50 leading-relaxed max-w-3xl mb-12 animate-fade-in">
+        Choosing refurbished extends device lifecycles and reduces e-waste. One choice can make a difference.
+      </p>
 
-    <!-- Live Counters -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-16">
-      <div class="bg-dark-gray border border-mid-gray rounded-lg p-8 animate-slide-up">
+      <!-- Primary CTA Button -->
+      <div class="flex flex-col sm:flex-row gap-4 sm:items-center">
+        <a
+          href={STATS.refurbishedUrl}
+          class="btn-primary inline-block animate-slide-up"
+        >
+          Explore Refurbished Phones
+        </a>
+      </div>
+    </div>
+
+    <!-- Three Counter Cards Stacked -->
+    <div class="grid grid-cols-1 gap-6">
+      <!-- Today Counter -->
+      <div class="card animate-slide-up">
+        <div class="eyebrow">Since Midnight</div>
         <LiveCounter
           client:only="react"
-          ratePerSecond={STATS.phonesProducedPerSecond}
-          baselineDate="session"
-          label="Phones Produced Since Page Load"
+          ratePerSecond={STATS.phonesDiscardedPerSecond}
+          baselineDate="today"
+          label="Phones Discarded Today"
           format="number"
         />
       </div>
-      <div class="bg-dark-gray border border-mid-gray rounded-lg p-8 animate-slide-up">
+
+      <!-- Year-to-Date Counter -->
+      <div class="card animate-slide-up" style="animation-delay: 100ms">
+        <div class="eyebrow">Since January 1</div>
+        <LiveCounter
+          client:only="react"
+          ratePerSecond={STATS.phonesDiscardedPerSecond}
+          baselineDate="year"
+          label="Phones Discarded This Year"
+          format="number"
+        />
+      </div>
+
+      <!-- Session Counter -->
+      <div class="card cyan-accent animate-slide-up" style="animation-delay: 200ms">
+        <div class="eyebrow">Since Page Load</div>
         <LiveCounter
           client:only="react"
           ratePerSecond={STATS.phonesDiscardedPerSecond}
           baselineDate="session"
-          label="Phones Falling Out of Use Since Page Load"
+          label="Phones Discarded This Session"
           format="number"
         />
       </div>
-    </div>
-
-    <!-- CTAs -->
-    <div class="flex flex-col md:flex-row gap-4 justify-center mt-12">
-      <a
-        href={STATS.refurbishedUrl}
-        class="px-8 py-4 bg-primary text-dark font-bold text-lg rounded hover:opacity-90 transition-opacity"
-      >
-        Compare Refurbished Phones
-      </a>
-      <button
-        id="scrollToNumbers"
-        class="px-8 py-4 border-2 border-primary text-primary font-bold text-lg rounded hover:bg-primary hover:text-dark transition-colors"
-      >
-        See the Numbers
-      </button>
     </div>
   </div>
 </section>

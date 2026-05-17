@@ -5,7 +5,27 @@
       "Bash(npm install *)",
       "Bash(timeout 5 npm run dev)",
       "Bash(git add *)",
-      "Bash(git commit -m 'Initial commit: The Phone Waste Clock microsite *)"
+      "Bash(git commit -m 'Initial commit: The Phone Waste Clock microsite *)",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "Bash(curl -s http://localhost:3000)",
+      "mcp__Claude_Preview__preview_start",
+      "mcp__firecrawl-mcp__firecrawl_scrape",
+      "Bash(python3)",
+      "mcp__knowyourmobile__mwai_vision",
+      "WebFetch(domain:milkroad.com)",
+      "Bash(cp \"/Users/richardgoodwin/Desktop/knowyourmobile-–-learn-how-to-buy-and-use-tech-the-smart-way-1.svg\" \"/Users/richardgoodwin/stats-kym/public/kym-logo.svg\" && ls -lh /Users/richardgoodwin/stats-kym/public/kym-logo.svg)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3000/)",
+      "Bash(pkill -f \"node.*3000\")",
+      "Bash(npm run dev > /tmp/astro-dev.log 2>&1 & *)",
+      "Bash(curl -s http://localhost:4324/)",
+      "Bash(pkill -f \"astro dev.*stats-kym\")",
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(pkill -f \"astro dev\")",
+      "Bash(git commit *)",
+      "Bash(git branch *)",
+      "Bash(git remote *)",
+      "Bash(git push *)"
     ]
   }
 }

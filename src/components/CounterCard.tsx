@@ -20,10 +20,10 @@ export const CounterCard: React.FC<CounterCardProps> = ({
   counters,
 }) => {
   return (
-    <div className="bg-dark-gray border border-mid-gray rounded-lg p-6 md:p-8">
-      <h3 className="text-2xl font-bold text-white mb-1">{title}</h3>
-      {subtitle && <p className="text-light-gray text-sm mb-6">{subtitle}</p>}
-      <div className="space-y-6">
+    <div className="bg-surface border border-border rounded-lg p-8 md:p-10 hover:border-lime transition-colors">
+      <h3 className="text-2xl md:text-3xl font-black text-offwhite mb-2 tracking-tighter">{title}</h3>
+      {subtitle && <p className="text-offwhite/60 text-sm md:text-base mb-8">{subtitle}</p>}
+      <div className="space-y-8">
         {counters.map((counter, idx) => (
           <LiveCounter key={idx} {...counter} />
         ))}

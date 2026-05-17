@@ -2,28 +2,28 @@
 import { STATS } from "../data/stats";
 ---
 
-<section class="py-20 px-4 bg-dark-gray border-t border-mid-gray">
+<section class="py-20 px-6 bg-charcoal border-t border-border">
   <div class="max-w-4xl mx-auto">
-    <h2 class="text-4xl font-bold text-white mb-12 text-center">
+    <h2 class="text-4xl font-black text-offwhite mb-12 text-center tracking-tighter">
       Methodology & Sources
     </h2>
 
     <div class="space-y-8">
       <!-- Production -->
       <details
-        class="group bg-dark border border-mid-gray rounded-lg p-6 cursor-pointer hover:border-primary transition-colors"
+        class="group bg-surface border border-border rounded-lg p-6 cursor-pointer hover:border-lime transition-colors"
       >
-        <summary class="flex justify-between items-center font-bold text-lg text-white">
+        <summary class="flex justify-between items-center font-bold text-lg text-offwhite">
           <span>How We Count Phones Produced</span>
           <span
-            class="transform transition-transform group-open:rotate-180 text-primary"
+            class="transform transition-transform group-open:rotate-180 text-lime"
           >
             ▼
           </span>
         </summary>
-        <div class="mt-4 text-light-gray space-y-2">
+        <div class="mt-4 text-offwhite/70 space-y-2">
           <p>{STATS.methodology.production}</p>
-          <p class="mt-3 text-sm text-mid-gray">
+          <p class="mt-3 text-sm text-offwhite/50">
             <strong>Rate used:</strong> {STATS.phonesProducedPerSecond.toFixed(2)} phones per second
           </p>
         </div>
@@ -31,19 +31,19 @@ import { STATS } from "../data/stats";
 
       <!-- Discarded -->
       <details
-        class="group bg-dark border border-mid-gray rounded-lg p-6 cursor-pointer hover:border-primary transition-colors"
+        class="group bg-surface border border-border rounded-lg p-6 cursor-pointer hover:border-lime transition-colors"
       >
-        <summary class="flex justify-between items-center font-bold text-lg text-white">
+        <summary class="flex justify-between items-center font-bold text-lg text-offwhite">
           <span>How We Count Phones Falling Out of Use</span>
           <span
-            class="transform transition-transform group-open:rotate-180 text-primary"
+            class="transform transition-transform group-open:rotate-180 text-lime"
           >
             ▼
           </span>
         </summary>
-        <div class="mt-4 text-light-gray space-y-2">
+        <div class="mt-4 text-offwhite/70 space-y-2">
           <p>{STATS.methodology.discarded}</p>
-          <p class="mt-3 text-sm text-mid-gray">
+          <p class="mt-3 text-sm text-offwhite/50">
             <strong>Rate used:</strong> {STATS.phonesDiscardedPerSecond.toFixed(2)} phones per second
           </p>
         </div>
@@ -51,19 +51,19 @@ import { STATS } from "../data/stats";
 
       <!-- E-waste -->
       <details
-        class="group bg-dark border border-mid-gray rounded-lg p-6 cursor-pointer hover:border-primary transition-colors"
+        class="group bg-surface border border-border rounded-lg p-6 cursor-pointer hover:border-lime transition-colors"
       >
-        <summary class="flex justify-between items-center font-bold text-lg text-white">
+        <summary class="flex justify-between items-center font-bold text-lg text-offwhite">
           <span>E-waste Recycling Rates</span>
           <span
-            class="transform transition-transform group-open:rotate-180 text-primary"
+            class="transform transition-transform group-open:rotate-180 text-lime"
           >
             ▼
           </span>
         </summary>
-        <div class="mt-4 text-light-gray space-y-2">
+        <div class="mt-4 text-offwhite/70 space-y-2">
           <p>{STATS.methodology.ewaste}</p>
-          <p class="mt-3 text-sm text-mid-gray">
+          <p class="mt-3 text-sm text-offwhite/50">
             <strong>2022 baseline:</strong> {STATS.ewasteGeneratedAnnually.toLocaleString()} tonnes
             generated | {(STATS.ewasteGeneratedAnnually * STATS.ewasteRecycledRate).toLocaleString()}
             tonnes formally recycled
@@ -73,46 +73,48 @@ import { STATS } from "../data/stats";
 
       <!-- Counter methodology -->
       <details
-        class="group bg-dark border border-mid-gray rounded-lg p-6 cursor-pointer hover:border-primary transition-colors"
+        class="group bg-surface border border-border rounded-lg p-6 cursor-pointer hover:border-lime transition-colors"
       >
-        <summary class="flex justify-between items-center font-bold text-lg text-white">
+        <summary class="flex justify-between items-center font-bold text-lg text-offwhite">
           <span>How the Counters Work</span>
           <span
-            class="transform transition-transform group-open:rotate-180 text-primary"
+            class="transform transition-transform group-open:rotate-180 text-lime"
           >
             ▼
           </span>
         </summary>
-        <div class="mt-4 text-light-gray space-y-2">
+        <div class="mt-4 text-offwhite/70 space-y-2">
           <p>{STATS.methodology.counters}</p>
         </div>
       </details>
     </div>
 
     <!-- Sources -->
-    <div class="mt-16 pt-12 border-t border-mid-gray">
-      <h3 class="text-2xl font-bold text-white mb-8">Sources</h3>
+    <div class="mt-16 pt-12 border-t border-border">
+      <h3 class="text-2xl font-black text-offwhite mb-8 tracking-tighter">Sources</h3>
       <div class="space-y-6">
         {STATS.sources.map((source) => (
-          <div class="bg-dark border border-mid-gray rounded-lg p-6">
-            <h4 class="font-bold text-white mb-2">{source.title}</h4>
-            <p class="text-light-gray text-sm mb-3">{source.detail}</p>
-            <a
-              href={source.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-primary hover:text-acid-green transition-colors text-sm underline break-all"
-            >
-              {source.url}
-            </a>
+          <div class="bg-surface border border-border rounded-lg p-6">
+            <h4 class="font-bold text-offwhite mb-2">{source.title}</h4>
+            <p class="text-offwhite/60 text-sm">
+              {source.detail}{' '}
+              <a
+                href={source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-lime hover:text-cyan transition-colors underline break-all"
+              >
+                Learn more
+              </a>
+            </p>
           </div>
         ))}
       </div>
     </div>
 
     <!-- Disclaimer -->
-    <div class="mt-12 p-6 bg-dark border border-accent rounded-lg">
-      <p class="text-sm text-light-gray leading-relaxed">
+    <div class="mt-12 p-6 bg-surface border border-lime rounded-lg">
+      <p class="text-sm text-offwhite/70 leading-relaxed">
         <strong>About this microsite:</strong> The Phone Waste Clock is a data
         visualization tool created to illustrate the scale of global phone
         production and e-waste. The counters extrapolate from published annual

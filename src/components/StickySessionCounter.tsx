@@ -19,12 +19,12 @@ export const StickySessionCounter: React.FC = () => {
   if (!isVisible) return null;
 
   const containerClass = isMobile
-    ? "my-8 bg-dark-gray border border-mid-gray rounded-lg p-4"
-    : "fixed bottom-6 right-6 bg-dark-gray border border-mid-gray rounded-lg p-6 w-72 shadow-2xl z-40";
+    ? "my-8 bg-surface border border-border rounded-lg p-4"
+    : "fixed bottom-6 right-6 bg-surface border border-border rounded-lg p-6 w-72 shadow-2xl z-40";
 
   return (
     <div className={containerClass}>
-      <h4 className="text-sm uppercase tracking-widest text-primary mb-4 font-bold">
+      <h4 className="text-sm uppercase tracking-widest text-lime mb-4 font-bold">
         Since You Opened This Page
       </h4>
       <div className="space-y-4">
@@ -43,7 +43,7 @@ export const StickySessionCounter: React.FC = () => {
       </div>
       <a
         href={STATS.refurbishedUrl}
-        className="inline-block mt-6 px-4 py-2 bg-primary text-dark font-bold rounded hover:opacity-90 transition-opacity"
+        className="btn-primary inline-block mt-6"
       >
         Buy Refurbished Instead
       </a>

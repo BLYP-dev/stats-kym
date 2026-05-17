@@ -1,57 +1,53 @@
 ---
 ---
 
-<section class="py-20 px-4 bg-dark-gray border-t border-mid-gray">
+<section class="py-20 px-6 bg-charcoal border-t border-border">
   <div class="max-w-4xl mx-auto">
-    <h2 class="text-5xl md:text-6xl font-bold text-white mb-8 text-center">
+    <h2 class="text-5xl md:text-6xl font-black text-offwhite mb-8 text-center tracking-tighter">
       The Uncomfortable Gap
     </h2>
-    <p class="text-lg text-light-gray text-center mb-16 max-w-2xl mx-auto">
+    <p class="text-lg text-offwhite/60 text-center mb-16 max-w-2xl mx-auto">
       We make more phones than most people can imagine. But the bigger number is
       the one we don't see: the billions of phones that fall out of use every
       year.
     </p>
 
-    <!-- Visual comparison -->
-    <div class="grid grid-cols-2 gap-4 md:gap-8">
-      <!-- Produced -->
-      <div class="space-y-4">
-        <h3 class="text-2xl font-bold text-white text-center">Produced Annually</h3>
-        <div class="flex flex-wrap gap-1 justify-center h-96 overflow-hidden rounded-lg bg-dark border border-electric-blue">
-          {/* Grid of dots representing production - each 100 units */}
+    <!-- Visual comparison - single container showing the gap -->
+    <div class="space-y-6">
+      <div class="relative rounded-lg bg-surface border border-border overflow-hidden">
+        <div class="flex flex-wrap gap-1 p-6 min-h-96">
+          {/* Produced - cyan dots at top */}
           {Array.from({ length: 140 }).map((_, i) => (
             <div
-              key={i}
-              class="w-2 h-2 md:w-3 md:h-3 bg-electric-blue rounded-full opacity-70"
+              class="w-2 h-2 md:w-3 md:h-3 bg-cyan rounded-full opacity-80"
             />
           ))}
-        </div>
-        <p class="text-center text-xl font-bold text-electric-blue">1.4B phones</p>
-      </div>
-
-      <!-- Discarded -->
-      <div class="space-y-4">
-        <h3 class="text-2xl font-bold text-white text-center">
-          Falling Out of Use Annually
-        </h3>
-        <div class="flex flex-wrap gap-1 justify-center h-96 overflow-hidden rounded-lg bg-dark border border-primary">
-          {/* Grid of dots representing discarded - roughly 3.8x more */}
+          {/* Discarded - lime dots filling the rest */}
           {Array.from({ length: 530 }).map((_, i) => (
             <div
-              key={i}
-              class="w-1 h-1 md:w-2 md:h-2 bg-primary rounded-full opacity-60"
+              class="w-2 h-2 md:w-3 md:h-3 bg-lime rounded-full opacity-60"
             />
           ))}
         </div>
-        <p class="text-center text-xl font-bold text-primary">5.3B phones</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6 text-center">
+        <div>
+          <p class="text-sm text-offwhite/50 uppercase tracking-wide font-mono mb-2">Produced</p>
+          <p class="text-3xl md:text-4xl font-black text-cyan tracking-tighter">1.4B</p>
+        </div>
+        <div>
+          <p class="text-sm text-offwhite/50 uppercase tracking-wide font-mono mb-2">Falling Out of Use</p>
+          <p class="text-3xl md:text-4xl font-black text-lime tracking-tighter">5.3B</p>
+        </div>
       </div>
     </div>
 
-    <div class="mt-12 p-6 bg-dark border border-mid-gray rounded-lg">
-      <p class="text-light-gray text-center">
-        <span class="font-bold text-primary">5.3 billion</span> phones fall out of use each year, compared to
-        <span class="font-bold text-electric-blue">1.4 billion</span> new ones produced. That's almost
-        <span class="font-bold text-white">4x more phones</span> reaching end-of-life than entering the
+    <div class="mt-12 p-6 bg-surface border border-border rounded-lg">
+      <p class="text-offwhite/70 text-center">
+        <span class="font-bold text-lime">5.3 billion</span> phones fall out of use each year, compared to
+        <span class="font-bold text-cyan">1.4 billion</span> new ones produced. That's almost
+        <span class="font-bold text-offwhite">4x more phones</span> reaching end-of-life than entering the
         market.
       </p>
     </div>

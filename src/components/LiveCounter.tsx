@@ -84,11 +84,11 @@ export const LiveCounter: React.FC<LiveCounterProps> = ({
 
   return (
     <div className="flex flex-col items-start">
-      <p className="text-sm text-light-gray uppercase tracking-wide mb-2">
+      <p className="text-sm text-offwhite/50 uppercase tracking-wide mb-2 font-mono text-xs">
         {label}
       </p>
       <div
-        className="text-4xl md:text-5xl font-bold text-white tabular-nums"
+        className="text-6xl md:text-7xl font-black text-lime tabular-nums tracking-tighter"
         aria-label={`${label}: ${displayValue}`}
       >
         {displayValue}

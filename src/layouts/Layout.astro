@@ -92,17 +92,38 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     })} />
   </head>
 
-  <body class="bg-dark text-white font-sans antialiased">
+  <body class="bg-charcoal text-offwhite font-sans antialiased">
+    <!-- Fixed Header with Logo -->
+    <header>
+      <div class="max-w-7xl mx-auto px-6 py-4 flex items-center gap-6">
+        <div class="flex-shrink-0">
+          <img
+            src="/kym-logo.svg"
+            alt="KnowYourMobile - Learn how to buy and use tech the smart way"
+            class="h-12 md:h-14 w-auto opacity-100 hover:opacity-80 transition-opacity"
+          />
+        </div>
+        <div class="flex-1 min-w-0">
+          <h1 class="text-lg md:text-xl font-black text-offwhite truncate">
+            The <span class="logo-accent">Phone Waste Clock</span>
+          </h1>
+          <p class="text-xs md:text-sm text-offwhite/50 hidden md:block truncate">
+            Learn the real cost of new devices
+          </p>
+        </div>
+      </div>
+    </header>
+
     <slot />
 
     <!-- Footer -->
-    <footer class="bg-dark-gray border-t border-mid-gray py-12 px-4">
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center text-light-gray text-sm">
-          <p class="mb-2">
+    <footer class="bg-surface border-t border-border py-12 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center text-offwhite/60 text-sm space-y-2">
+          <p>
             The Phone Waste Clock is a data visualization for <a
               href="https://www.knowyourmobile.com"
-              class="text-primary hover:text-acid-green transition-colors"
+              class="text-lime hover:text-cyan transition-colors"
             >
               Know Your Mobile
             </a>
