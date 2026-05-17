@@ -1,0 +1,142 @@
+---
+import { STATS } from "../data/stats";
+---
+
+<section class="py-20 px-4 bg-dark-gray border-t border-mid-gray">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-4xl font-bold text-white mb-12 text-center">
+      Methodology & Sources
+    </h2>
+
+    <div class="space-y-8">
+      <!-- Production -->
+      <details
+        class="group bg-dark border border-mid-gray rounded-lg p-6 cursor-pointer hover:border-primary transition-colors"
+      >
+        <summary class="flex justify-between items-center font-bold text-lg text-white">
+          <span>How We Count Phones Produced</span>
+          <span
+            class="transform transition-transform group-open:rotate-180 text-primary"
+          >
+            ▼
+          </span>
+        </summary>
+        <div class="mt-4 text-light-gray space-y-2">
+          <p>{STATS.methodology.production}</p>
+          <p class="mt-3 text-sm text-mid-gray">
+            <strong>Rate used:</strong> {STATS.phonesProducedPerSecond.toFixed(2)} phones per second
+          </p>
+        </div>
+      </details>
+
+      <!-- Discarded -->
+      <details
+        class="group bg-dark border border-mid-gray rounded-lg p-6 cursor-pointer hover:border-primary transition-colors"
+      >
+        <summary class="flex justify-between items-center font-bold text-lg text-white">
+          <span>How We Count Phones Falling Out of Use</span>
+          <span
+            class="transform transition-transform group-open:rotate-180 text-primary"
+          >
+            ▼
+          </span>
+        </summary>
+        <div class="mt-4 text-light-gray space-y-2">
+          <p>{STATS.methodology.discarded}</p>
+          <p class="mt-3 text-sm text-mid-gray">
+            <strong>Rate used:</strong> {STATS.phonesDiscardedPerSecond.toFixed(2)} phones per second
+          </p>
+        </div>
+      </details>
+
+      <!-- E-waste -->
+      <details
+        class="group bg-dark border border-mid-gray rounded-lg p-6 cursor-pointer hover:border-primary transition-colors"
+      >
+        <summary class="flex justify-between items-center font-bold text-lg text-white">
+          <span>E-waste Recycling Rates</span>
+          <span
+            class="transform transition-transform group-open:rotate-180 text-primary"
+          >
+            ▼
+          </span>
+        </summary>
+        <div class="mt-4 text-light-gray space-y-2">
+          <p>{STATS.methodology.ewaste}</p>
+          <p class="mt-3 text-sm text-mid-gray">
+            <strong>2022 baseline:</strong> {STATS.ewasteGeneratedAnnually.toLocaleString()} tonnes
+            generated | {(STATS.ewasteGeneratedAnnually * STATS.ewasteRecycledRate).toLocaleString()}
+            tonnes formally recycled
+          </p>
+        </div>
+      </details>
+
+      <!-- Counter methodology -->
+      <details
+        class="group bg-dark border border-mid-gray rounded-lg p-6 cursor-pointer hover:border-primary transition-colors"
+      >
+        <summary class="flex justify-between items-center font-bold text-lg text-white">
+          <span>How the Counters Work</span>
+          <span
+            class="transform transition-transform group-open:rotate-180 text-primary"
+          >
+            ▼
+          </span>
+        </summary>
+        <div class="mt-4 text-light-gray space-y-2">
+          <p>{STATS.methodology.counters}</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Sources -->
+    <div class="mt-16 pt-12 border-t border-mid-gray">
+      <h3 class="text-2xl font-bold text-white mb-8">Sources</h3>
+      <div class="space-y-6">
+        {STATS.sources.map((source) => (
+          <div class="bg-dark border border-mid-gray rounded-lg p-6">
+            <h4 class="font-bold text-white mb-2">{source.title}</h4>
+            <p class="text-light-gray text-sm mb-3">{source.detail}</p>
+            <a
+              href={source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-primary hover:text-acid-green transition-colors text-sm underline break-all"
+            >
+              {source.url}
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="mt-12 p-6 bg-dark border border-accent rounded-lg">
+      <p class="text-sm text-light-gray leading-relaxed">
+        <strong>About this microsite:</strong> The Phone Waste Clock is a data
+        visualization tool created to illustrate the scale of global phone
+        production and e-waste. The counters extrapolate from published annual
+        estimates and are designed to be illustrative, not precise. We do not
+        claim these counters represent exact real-time measurements. The purpose
+        is to contextualize the scale of these global challenges and make the case
+        for refurbished phones.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  details summary {
+    list-style: none;
+  }
+
+  details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    summary span {
+      animation: none;
+    }
+  }
+</style>

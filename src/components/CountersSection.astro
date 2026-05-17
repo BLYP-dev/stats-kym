@@ -1,0 +1,97 @@
+---
+import { CounterCard } from "./CounterCard";
+import { STATS } from "../data/stats";
+---
+
+<section
+  id="counters"
+  class="py-20 px-4 bg-dark border-t border-mid-gray"
+>
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-5xl md:text-6xl font-bold text-white mb-4 text-center">
+      Live Global Counters
+    </h2>
+    <p class="text-center text-light-gray mb-16 max-w-2xl mx-auto">
+      Extrapolated from annual global estimates. These counters calculate in
+      real-time based on the seconds elapsed since the start of today, this
+      year, or your page load.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Phones Produced -->
+      <CounterCard
+        client:only="react"
+        title="Phones Produced"
+        counters={[
+          {
+            ratePerSecond: STATS.phonesProducedPerSecond,
+            baselineDate: "today",
+            label: "Since Midnight Today",
+            format: "millions",
+            hideDecimals: true,
+          },
+          {
+            ratePerSecond: STATS.phonesProducedPerSecond,
+            baselineDate: "year",
+            label: "Since Jan 1 This Year",
+            format: "billions",
+            hideDecimals: false,
+          },
+        ]}
+      />
+
+      <!-- Phones Falling Out of Use -->
+      <CounterCard
+        client:only="react"
+        title="Phones Falling Out of Use"
+        counters={[
+          {
+            ratePerSecond: STATS.phonesDiscardedPerSecond,
+            baselineDate: "today",
+            label: "Since Midnight Today",
+            format: "millions",
+            hideDecimals: true,
+          },
+          {
+            ratePerSecond: STATS.phonesDiscardedPerSecond,
+            baselineDate: "year",
+            label: "Since Jan 1 This Year",
+            format: "billions",
+            hideDecimals: false,
+          },
+        ]}
+      />
+
+      <!-- E-waste Generated -->
+      <CounterCard
+        client:only="react"
+        title="E-Waste Generated This Year"
+        counters={[
+          {
+            ratePerSecond: STATS.ewasteTonnesPerSecond,
+            baselineDate: "year",
+            label: "Tonnes Since Jan 1",
+            format: "millions",
+            hideDecimals: false,
+          },
+        ]}
+      />
+
+      <!-- E-waste Not Recycled -->
+      <CounterCard
+        client:only="react"
+        title="E-Waste Not Formally Recycled"
+        subtitle="(77.7% of 62 million tonnes annually)"
+        counters={[
+          {
+            ratePerSecond: STATS.ewasteTonnesPerSecond * STATS.ewasteNotRecycledRate,
+            baselineDate: "year",
+            label: "Tonnes Since Jan 1",
+            format: "millions",
+            hideDecimals: false,
+          },
+        ]}
+      />
+    </div>
+  </div>
+</section>

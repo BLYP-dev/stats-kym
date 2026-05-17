@@ -1,0 +1,117 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+}
+
+const {
+  title = "The Phone Waste Clock",
+  description = "A live visualisation of how many phones are produced, discarded, and left unrecycled globally.",
+  ogImage = "/og-phone-waste-clock.png",
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="phones, e-waste, refurbished, environment, production" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Schema.org -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: title,
+      description: description,
+      url: canonicalURL,
+      image: ogImage,
+    })} />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "How many phones are produced every day?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Approximately 3.8 million smartphones are shipped/produced daily, based on an annual estimate of 1.4 billion units."
+          }
+        },
+        {
+          "@type": "Question",
+          name: "How many phones are thrown away every day?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Approximately 14.5 million phones fall out of use daily, based on an annual estimate of 5.3 billion devices reaching end-of-life."
+          }
+        },
+        {
+          "@type": "Question",
+          name: "Are the counters live?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "The counters are extrapolations from annual global estimates, calculated in real-time in your browser. They show the scale of production and waste, not exact measurements."
+          }
+        },
+        {
+          "@type": "Question",
+          name: "Why buy refurbished phones?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Refurbished phones extend device life, reduce demand for new manufacturing, and keep valuable materials in circulation. They also save money compared to buying new."
+          }
+        }
+      ]
+    })} />
+  </head>
+
+  <body class="bg-dark text-white font-sans antialiased">
+    <slot />
+
+    <!-- Footer -->
+    <footer class="bg-dark-gray border-t border-mid-gray py-12 px-4">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center text-light-gray text-sm">
+          <p class="mb-2">
+            The Phone Waste Clock is a data visualization for <a
+              href="https://www.knowyourmobile.com"
+              class="text-primary hover:text-acid-green transition-colors"
+            >
+              Know Your Mobile
+            </a>
+          </p>
+          <p>
+            © 2025. Data sourced from IDC, WEEE Forum, and ITU Global E-waste Monitor 2024.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

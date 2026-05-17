@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <style>
+      .bg { fill: #0a0a0a; }
+      .primary { fill: #FF3399; }
+      .accent { fill: #00d9ff; }
+      .text { font-family: system-ui, sans-serif; font-weight: bold; fill: #ffffff; }
+      .heading { font-size: 72px; }
+      .subtext { font-size: 32px; }
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="630"/>
+  <rect class="primary" x="0" y="0" width="1200" height="8"/>
+
+  <!-- Left side: Production -->
+  <circle class="accent" cx="200" cy="200" r="60"/>
+  <text class="text heading" x="150" y="350">1.4B</text>
+  <text class="text subtext" x="100" y="400">Phones Produced</text>
+  <text class="text subtext" x="50" y="450">per year</text>
+
+  <!-- Center: vs -->
+  <text class="text" style="font-size: 48px;" x="550" y="250">vs.</text>
+
+  <!-- Right side: Discarded -->
+  <circle class="primary" cx="1000" cy="200" r="60"/>
+  <text class="text heading" x="900" y="350">5.3B</text>
+  <text class="text subtext" x="800" y="400">Phones Discarded</text>
+  <text class="text subtext" x="750" y="450">per year</text>
+
+  <!-- Bottom message -->
+  <text class="text" style="font-size: 28px;" x="50" y="580">The Phone Waste Clock | stats.knowyourmobile.com</text>
+</svg>

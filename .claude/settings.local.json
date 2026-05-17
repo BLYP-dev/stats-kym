@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init *)",
+      "Bash(npm install *)",
+      "Bash(timeout 5 npm run dev)",
+      "Bash(git add *)",
+      "Bash(git commit -m 'Initial commit: The Phone Waste Clock microsite *)"
+    ]
+  }
+}

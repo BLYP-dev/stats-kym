@@ -1,0 +1,15 @@
+---
+import { ChartSection } from "./ChartSection";
+---
+
+<section class="py-20 px-4 bg-dark border-t border-mid-gray">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-5xl md:text-6xl font-bold text-white mb-4 text-center">
+      The Data
+    </h2>
+    <p class="text-center text-light-gray mb-16 max-w-2xl mx-auto">
+      Visualising the scale and growth of global phone production and e-waste.
+    </p>
+    <ChartSection client:only="react" />
+  </div>
+</section>

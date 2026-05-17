@@ -1,0 +1,15 @@
+# Cloudflare Pages deployment configuration
+# This file is optional but recommended for advanced configuration
+
+name = "stats-kym"
+main = "dist/index.html"
+compatibility_date = "2024-01-01"
+
+[env.production]
+route = "stats.knowyourmobile.com/*"
+zone_id = ""
+
+# Custom headers (if needed)
+[env.production.routes]
+pattern = "stats.knowyourmobile.com/*"
+zone_name = "knowyourmobile.com"

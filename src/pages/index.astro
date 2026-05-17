@@ -1,0 +1,27 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import CountersSection from "../components/CountersSection.astro";
+import GapSection from "../components/GapSection.astro";
+import ChartsWrapper from "../components/ChartsWrapper.astro";
+import WhyRefurbished from "../components/WhyRefurbished.astro";
+import CTASection from "../components/CTASection.astro";
+import Methodology from "../components/Methodology.astro";
+import { StickySessionCounter } from "../components/StickySessionCounter";
+---
+
+<Layout
+  title="The Phone Waste Clock: How Many Phones Are Made & Thrown Away Every Day?"
+  description="A live visualisation of how many phones are produced, discarded, and left unrecycled globally — and why refurbished phones matter."
+>
+  <Hero />
+  <CountersSection />
+  <GapSection />
+  <ChartsWrapper />
+  <WhyRefurbished />
+  <CTASection />
+  <Methodology />
+
+  <!-- Sticky Session Counter (client-side only) -->
+  <StickySessionCounter client:only="react" />
+</Layout>
